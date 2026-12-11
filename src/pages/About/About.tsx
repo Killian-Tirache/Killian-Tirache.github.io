@@ -1,6 +1,6 @@
 import "./About.css";
 import { motion } from "framer-motion";
-import profileImage from "./../../assets/home-image.webp";
+import workspaceImage from "./../../assets/home-image.webp";
 import usePageMeta from "../../hooks/usePageMeta";
 import { PAGE_META } from "../../data/pageMeta";
 
@@ -108,7 +108,7 @@ export default function About() {
           viewport={{ once: true }}
         >
           <div className="image-glow">
-            <img src={profileImage} alt="Développeur au travail" />
+            <img src={workspaceImage} alt="Carnet noir fermé par un élastique violet, posé devant un clavier et un écran flous" />
           </div>
         </motion.div>
       </section>

@@ -53,7 +53,7 @@ const HomeCard = () => {
         }}
       >
         <FadeInWhenVisible initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }}>
-          <img src={HomeImage} alt="Killian Tirache en train de développer une application" />
+          <img src={HomeImage} alt="Carnet noir fermé par un élastique violet, posé devant un clavier et un écran flous" />
         </FadeInWhenVisible>
       </motion.div>
     </div>
