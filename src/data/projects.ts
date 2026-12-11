@@ -1,17 +1,31 @@
 import underTheDeepCover from '../assets/projects/under-the-deep/cover.webp';
-import underTheDeepWorld from '../assets/projects/under-the-deep/world.webp';
-import underTheDeepGauntlets from '../assets/projects/under-the-deep/gauntlets.webp';
-import underTheDeepWheel from '../assets/projects/under-the-deep/wheel.webp';
-import underTheDeepLoop from '../assets/projects/under-the-deep/loop.webp';
+import underTheDeepLegende from '../assets/projects/under-the-deep/legende.webp';
+import underTheDeepZones from '../assets/projects/under-the-deep/zones.webp';
+import underTheDeepElements from '../assets/projects/under-the-deep/elements.webp';
+import underTheDeepExpedition from '../assets/projects/under-the-deep/expedition.webp';
+import underTheDeepJeuExplorateur from '../assets/projects/under-the-deep/jeu-explorateur.webp';
+import underTheDeepJeuCombat from '../assets/projects/under-the-deep/jeu-combat.webp';
+import underTheDeepJeuZone from '../assets/projects/under-the-deep/jeu-zone.webp';
+import underTheDeepJeuInventaire from '../assets/projects/under-the-deep/jeu-inventaire.webp';
+import underTheDeepJeuPersonnage from '../assets/projects/under-the-deep/jeu-personnage.webp';
+import underTheDeepJeuSorts from '../assets/projects/under-the-deep/jeu-sorts.webp';
+import underTheDeepJeuArtisanat from '../assets/projects/under-the-deep/jeu-artisanat.webp';
+import underTheDeepJeuLegendaires from '../assets/projects/under-the-deep/jeu-legendaires.webp';
 import fushiNoteCover from '../assets/projects/fushinote/cover.webp';
 import fushiNoteCollections from '../assets/projects/fushinote/collections.webp';
-import fushiNotePlanning from '../assets/projects/fushinote/planning.webp';
-import fushiNoteMobile from '../assets/projects/fushinote/mobile.webp';
+import fushiNoteLecture from '../assets/projects/fushinote/lecture.webp';
+import fushiNoteAujourdhui from '../assets/projects/fushinote/app-aujourdhui.webp';
+import fushiNoteBibliotheque from '../assets/projects/fushinote/app-bibliotheque.webp';
+import fushiNoteCollection from '../assets/projects/fushinote/app-collection.webp';
+import fushiNotePlanningApp from '../assets/projects/fushinote/app-planning.webp';
+import fushiNoteStatistiques from '../assets/projects/fushinote/app-statistiques.webp';
 import fairlioCover from '../assets/projects/fairlio/cover.webp';
-import fairlioCle from '../assets/projects/fairlio/cle.webp';
-import fairlioGestes from '../assets/projects/fairlio/gestes.webp';
-import fairlioMobileAccueil from '../assets/projects/fairlio/mobile-accueil.webp';
-import fairlioMobileMembres from '../assets/projects/fairlio/mobile-membres.webp';
+import fairlioMobProbleme from '../assets/projects/fairlio/mob-probleme.webp';
+import fairlioMobCle from '../assets/projects/fairlio/mob-cle.webp';
+import fairlioMobAccueil from '../assets/projects/fairlio/mob-accueil.webp';
+import fairlioMobMois from '../assets/projects/fairlio/mob-mois.webp';
+import fairlioMobMembres from '../assets/projects/fairlio/mob-membres.webp';
+import fairlioMobSolde from '../assets/projects/fairlio/mob-solde.webp';
 import ticketingCover from '../assets/projects/ticketing/cover.png';
 import ticketingTickets from '../assets/projects/ticketing/tickets.png';
 import ticketingTicketDetail from '../assets/projects/ticketing/ticket-detail.png';
@@ -62,7 +76,7 @@ export const projectsData: IProject[] = [
     category: 'jeu',
     year: 'Depuis mai 2026',
     role: 'Conception et développement complets (jeu, back-end, front-end, infra)',
-    status: 'En ligne sur under-the-deep.tech — playtests fermés sur clé d’accès',
+    status: 'En ligne sur under-the-deep.tech — en développement, testé par playtests',
     description:
       "Under the Deep est un MMORPG idle en monde fantasy : on descend dans un gouffre de huit zones élémentaires, on récolte, on craft, on combat en temps réel et on progresse même hors ligne. Tout le jeu tourne dans le navigateur, sans installation.",
     context: [
@@ -95,20 +109,64 @@ export const projectsData: IProject[] = [
     ],
     gallery: [
       {
-        src: underTheDeepWorld,
-        caption: 'Le Gouffre : huit zones élémentaires, chacune débloquée par ses propres épreuves.',
+        src: underTheDeepJeuExplorateur,
+        caption:
+          "Le choix de l’explorateur : portrait peint, élément de gantelet et guilde, devant le gouffre.",
       },
       {
-        src: underTheDeepGauntlets,
-        caption: 'Les gantelets : deux éléments à associer, six sorts à composer avant la descente.',
+        src: underTheDeepJeuCombat,
+        caption:
+          "La sélection des cibles d’une zone : chaque créature est illustrée et porte son niveau.",
       },
       {
-        src: underTheDeepWheel,
-        caption: 'La roue élémentaire : chaque élément domine le suivant et cède au précédent.',
+        src: underTheDeepJeuZone,
+        caption:
+          "La carte de récolte du Berceau du Feu, ses gisements posés sur l’illustration de la zone.",
       },
       {
-        src: underTheDeepLoop,
-        caption: 'La boucle de jeu : récolter, crafter, combattre, descendre plus bas.',
+        src: underTheDeepJeuInventaire,
+        caption:
+          "L’inventaire : 275 emplacements, onglets configurables et fiche d’objet à droite.",
+      },
+      {
+        src: underTheDeepJeuPersonnage,
+        caption:
+          "La fiche de personnage : équipement, attributs et radar des résistances élémentaires.",
+      },
+      {
+        src: underTheDeepJeuSorts,
+        caption:
+          "La configuration de sorts : six emplacements à composer entre deux écoles élémentaires.",
+      },
+      {
+        src: underTheDeepJeuArtisanat,
+        caption:
+          "L’artisanat : 407 recettes, filtrées par métier et par ce qui est réellement forgeable.",
+      },
+      {
+        src: underTheDeepJeuLegendaires,
+        caption:
+          "Les objets légendaires et leur parcours d’acquisition par étapes.",
+      },
+      {
+        src: underTheDeepElements,
+        caption:
+          "La page d’arrivée expose le cœur du jeu : huit éléments, deux mains, et les accords entre eux.",
+      },
+      {
+        src: underTheDeepZones,
+        caption:
+          "Huit zones cartographiées, une seule descente, chacune gardée par ses épreuves.",
+      },
+      {
+        src: underTheDeepExpedition,
+        caption:
+          "Le registre d’expédition : la progression continue pendant l’absence du joueur.",
+      },
+      {
+        src: underTheDeepLegende,
+        caption:
+          "Le chapitre de légende, raconté au fil du défilement piloté par la caméra.",
       },
     ],
     technologies: [
@@ -134,14 +192,14 @@ export const projectsData: IProject[] = [
   {
     id: 2,
     title: 'FushiNote',
-    tagline: 'Suivi d’animés, installable comme une application',
+    tagline: 'Suivi d’animés et de mangas, installable comme une application',
     image: fushiNoteCover,
     category: 'webapp',
     year: 'Depuis juillet 2026',
     role: 'Conception produit, développement full-stack et mise en production',
     status: 'En ligne sur fushinote.com',
     description:
-      "FushiNote réunit une bibliothèque privée d’animés, la progression épisode par épisode, les prochaines diffusions et des notifications, dans une interface volontairement calme. Saisons, films, OVA et spéciaux se regroupent automatiquement sous une seule affiche.",
+      "FushiNote réunit une bibliothèque privée d’animés et de mangas, la progression épisode par épisode ou chapitre par chapitre, les prochaines diffusions et des notifications, dans une interface volontairement calme. Saisons, films, OVA et spéciaux se regroupent automatiquement sous une seule affiche.",
     context: [
       "Le problème de départ est banal : quand on suit dix séries en parallèle, on ne sait plus où on en est. Les catalogues existants répondent par des tableaux façon base de données, où chaque saison compte comme une œuvre distincte.",
       "FushiNote fait le travail à la place de l’utilisateur : il relie les œuvres entre elles, retient la progression de chaque format et annonce ce qui sort cette semaine. Le catalogue vient d’AniList (ou de MyAnimeList, au choix) ; seules les données personnelles sont stockées côté serveur.",
@@ -172,17 +230,39 @@ export const projectsData: IProject[] = [
     ],
     gallery: [
       {
+        src: fushiNoteAujourdhui,
+        caption:
+          "L’écran du jour : l’épisode en cours, le fil de la semaine et la file de reprise.",
+      },
+      {
+        src: fushiNoteBibliotheque,
+        caption:
+          "La bibliothèque : une affiche par collection, filtrable par statut.",
+      },
+      {
+        src: fushiNoteCollection,
+        caption:
+          "La fiche d’une œuvre, avec sa progression et ses épisodes diffusés.",
+      },
+      {
+        src: fushiNotePlanningApp,
+        caption:
+          "Le planning des sorties suivies, à l’heure locale.",
+      },
+      {
+        src: fushiNoteStatistiques,
+        caption:
+          "Les statistiques : temps de visionnage, rythme mensuel et titres les plus suivis.",
+      },
+      {
         src: fushiNoteCollections,
-        caption: 'Une affiche par collection : saisons, films, OVA et spéciaux rangés dessous.',
+        caption:
+          "La promesse tenue dès la page d’arrivée : une affiche, toute la collection rangée dessous.",
       },
       {
-        src: fushiNotePlanning,
-        caption: 'Le planning de la semaine, avec les horaires estimés clairement signalés.',
-      },
-      {
-        src: fushiNoteMobile,
-        caption: 'La version mobile, terrain principal du geste quotidien « j’ai vu l’épisode ».',
-        portrait: true,
+        src: fushiNoteLecture,
+        caption:
+          "Depuis décembre, FushiNote suit aussi les mangas, avec leur propre fil de lecture.",
       },
     ],
     technologies: [
@@ -246,21 +326,39 @@ export const projectsData: IProject[] = [
     ],
     gallery: [
       {
-        src: fairlioCle,
-        caption: 'Quatre façons de répartir — et une Clé propre à une dépense quand le loyer ne suit pas la même règle.',
-      },
-      {
-        src: fairlioGestes,
-        caption: 'Quatre gestes posés une fois : rien n’est à redéclarer d’un mois sur l’autre.',
-      },
-      {
-        src: fairlioMobileAccueil,
-        caption: 'La vue d’ensemble sur mobile : le Requis du Mois, le déjà versé et l’écart, en un écran.',
+        src: fairlioMobAccueil,
+        caption:
+          "La vue d’ensemble : le Requis du Mois, le déjà versé et l’écart, en un écran.",
         portrait: true,
       },
       {
-        src: fairlioMobileMembres,
-        caption: 'Le détail par Membre : Requis, Réel et Écart, dont la somme retombe toujours sur l’Assiette.',
+        src: fairlioMobMois,
+        caption:
+          "Le Mois du Foyer : le montant à verser, et la phrase qui l’explique juste en dessous.",
+        portrait: true,
+      },
+      {
+        src: fairlioMobMembres,
+        caption:
+          "Le détail par Membre : Requis, Réel et Écart, dont la somme retombe sur l’Assiette.",
+        portrait: true,
+      },
+      {
+        src: fairlioMobSolde,
+        caption:
+          "Le Solde du mois, avec le point de bascule daté qui explique un mois non couvert.",
+        portrait: true,
+      },
+      {
+        src: fairlioMobCle,
+        caption:
+          "Les quatre façons de répartir, et une Clé propre à une dépense si besoin.",
+        portrait: true,
+      },
+      {
+        src: fairlioMobProbleme,
+        caption:
+          "Le parti pris du produit : provisionner une caisse plutôt que créer une dette.",
         portrait: true,
       },
     ],
