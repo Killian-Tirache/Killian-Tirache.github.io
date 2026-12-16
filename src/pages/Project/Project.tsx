@@ -96,7 +96,6 @@ export default function Project() {
           width={project.imageWidth}
           height={project.imageHeight}
           className="project__image"
-          loading="lazy"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2 }}
