@@ -40,6 +40,9 @@ export interface IProjectLink {
 export interface IProjectShot {
   src: string;
   caption: string;
+  /** Dimensions intrinsèques du fichier, pour réserver sa place avant son chargement. */
+  width: number;
+  height: number;
   /** Capture au format téléphone : affichée plus étroite dans la galerie. */
   portrait?: boolean;
 }
@@ -50,6 +53,9 @@ export interface IProject {
   /** Phrase courte affichée sous le titre, dans la liste et sur la fiche. */
   tagline: string;
   image: string;
+  /** Dimensions intrinsèques de l’image de couverture. */
+  imageWidth: number;
+  imageHeight: number;
   category: string;
   description: string;
   technologies: string[];
@@ -73,6 +79,8 @@ export const projectsData: IProject[] = [
     title: 'Under the Deep',
     tagline: 'MMORPG idle jouable dans le navigateur',
     image: underTheDeepCover,
+    imageWidth: 1600,
+    imageHeight: 900,
     category: 'jeu',
     year: 'Depuis mai 2026',
     role: 'Conception et développement complets (jeu, back-end, front-end, infra)',
@@ -110,61 +118,85 @@ export const projectsData: IProject[] = [
     gallery: [
       {
         src: underTheDeepJeuExplorateur,
+        width: 1600,
+        height: 900,
         caption:
           "Le choix de l’explorateur : portrait peint, élément de gantelet et guilde, devant le gouffre.",
       },
       {
         src: underTheDeepJeuCombat,
+        width: 1600,
+        height: 900,
         caption:
           "La sélection des cibles d’une zone : chaque créature est illustrée et porte son niveau.",
       },
       {
         src: underTheDeepJeuZone,
+        width: 1600,
+        height: 900,
         caption:
           "La carte de récolte du Berceau du Feu, ses gisements posés sur l’illustration de la zone.",
       },
       {
         src: underTheDeepJeuInventaire,
+        width: 1600,
+        height: 900,
         caption:
           "L’inventaire : 275 emplacements, onglets configurables et fiche d’objet à droite.",
       },
       {
         src: underTheDeepJeuPersonnage,
+        width: 1600,
+        height: 900,
         caption:
           "La fiche de personnage : équipement, attributs et radar des résistances élémentaires.",
       },
       {
         src: underTheDeepJeuSorts,
+        width: 1600,
+        height: 900,
         caption:
           "La configuration de sorts : six emplacements à composer entre deux écoles élémentaires.",
       },
       {
         src: underTheDeepJeuArtisanat,
+        width: 1600,
+        height: 900,
         caption:
           "L’artisanat : 407 recettes, filtrées par métier et par ce qui est réellement forgeable.",
       },
       {
         src: underTheDeepJeuLegendaires,
+        width: 1600,
+        height: 900,
         caption:
           "Les objets légendaires et leur parcours d’acquisition par étapes.",
       },
       {
         src: underTheDeepElements,
+        width: 1600,
+        height: 900,
         caption:
           "La page d’arrivée expose le cœur du jeu : huit éléments, deux mains, et les accords entre eux.",
       },
       {
         src: underTheDeepZones,
+        width: 1600,
+        height: 900,
         caption:
           "Huit zones cartographiées, une seule descente, chacune gardée par ses épreuves.",
       },
       {
         src: underTheDeepExpedition,
+        width: 1600,
+        height: 900,
         caption:
           "Le registre d’expédition : la progression continue pendant l’absence du joueur.",
       },
       {
         src: underTheDeepLegende,
+        width: 1600,
+        height: 900,
         caption:
           "Le chapitre de légende, raconté au fil du défilement piloté par la caméra.",
       },
@@ -194,6 +226,8 @@ export const projectsData: IProject[] = [
     title: 'FushiNote',
     tagline: 'Suivi d’animés et de mangas, installable comme une application',
     image: fushiNoteCover,
+    imageWidth: 1600,
+    imageHeight: 900,
     category: 'webapp',
     year: 'Depuis juillet 2026',
     role: 'Conception produit, développement full-stack et mise en production',
@@ -231,36 +265,50 @@ export const projectsData: IProject[] = [
     gallery: [
       {
         src: fushiNoteAujourdhui,
+        width: 1600,
+        height: 900,
         caption:
           "L’écran du jour : l’épisode en cours, le fil de la semaine et la file de reprise.",
       },
       {
         src: fushiNoteBibliotheque,
+        width: 1600,
+        height: 900,
         caption:
           "La bibliothèque : une affiche par collection, filtrable par statut.",
       },
       {
         src: fushiNoteCollection,
+        width: 1600,
+        height: 900,
         caption:
           "La fiche d’une œuvre, avec sa progression et ses épisodes diffusés.",
       },
       {
         src: fushiNotePlanningApp,
+        width: 1600,
+        height: 900,
         caption:
           "Le planning des sorties suivies, à l’heure locale.",
       },
       {
         src: fushiNoteStatistiques,
+        width: 1600,
+        height: 900,
         caption:
           "Les statistiques : temps de visionnage, rythme mensuel et titres les plus suivis.",
       },
       {
         src: fushiNoteCollections,
+        width: 1600,
+        height: 900,
         caption:
           "La promesse tenue dès la page d’arrivée : une affiche, toute la collection rangée dessous.",
       },
       {
         src: fushiNoteLecture,
+        width: 1600,
+        height: 900,
         caption:
           "Depuis décembre, FushiNote suit aussi les mangas, avec leur propre fil de lecture.",
       },
@@ -290,6 +338,8 @@ export const projectsData: IProject[] = [
     title: 'fairlio',
     tagline: 'Les finances partagées d’un foyer, sans dette entre personnes',
     image: fairlioCover,
+    imageWidth: 1600,
+    imageHeight: 900,
     category: 'webapp',
     year: 'Depuis août 2026',
     role: 'Conception produit, développement full-stack et mise en production',
@@ -327,36 +377,48 @@ export const projectsData: IProject[] = [
     gallery: [
       {
         src: fairlioMobAccueil,
+        width: 780,
+        height: 1691,
         caption:
           "La vue d’ensemble : le Requis du Mois, le déjà versé et l’écart, en un écran.",
         portrait: true,
       },
       {
         src: fairlioMobMois,
+        width: 780,
+        height: 1691,
         caption:
           "Le Mois du Foyer : le montant à verser, et la phrase qui l’explique juste en dessous.",
         portrait: true,
       },
       {
         src: fairlioMobMembres,
+        width: 780,
+        height: 1691,
         caption:
           "Le détail par Membre : Requis, Réel et Écart, dont la somme retombe sur l’Assiette.",
         portrait: true,
       },
       {
         src: fairlioMobSolde,
+        width: 780,
+        height: 1691,
         caption:
           "Le Solde du mois, avec le point de bascule daté qui explique un mois non couvert.",
         portrait: true,
       },
       {
         src: fairlioMobCle,
+        width: 780,
+        height: 1691,
         caption:
           "Les quatre façons de répartir, et une Clé propre à une dépense si besoin.",
         portrait: true,
       },
       {
         src: fairlioMobProbleme,
+        width: 780,
+        height: 1691,
         caption:
           "Le parti pris du produit : provisionner une caisse plutôt que créer une dette.",
         portrait: true,
@@ -386,6 +448,8 @@ export const projectsData: IProject[] = [
     title: 'Ticketing App',
     tagline: 'Support multi-entreprises, du signalement à la résolution',
     image: ticketingCover,
+    imageWidth: 1264,
+    imageHeight: 775,
     category: 'saas',
     year: 'Depuis janvier 2026',
     role: 'Conception et développement full-stack, tests et déploiement',
@@ -423,14 +487,20 @@ export const projectsData: IProject[] = [
     gallery: [
       {
         src: ticketingTickets,
+        width: 1280,
+        height: 720,
         caption: 'La liste des tickets : recherche, filtres, priorités, statuts et pagination dans une même vue.',
       },
       {
         src: ticketingTicketDetail,
+        width: 1265,
+        height: 712,
         caption: 'Le détail d’une demande : contexte, entreprise, assignation et état accessibles sans changer d’écran.',
       },
       {
         src: ticketingChat,
+        width: 1265,
+        height: 712,
         caption: 'La discussion liée au ticket, mise à jour en temps réel pour garder le diagnostic au bon endroit.',
       },
     ],

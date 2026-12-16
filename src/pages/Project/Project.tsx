@@ -93,6 +93,8 @@ export default function Project() {
         <motion.img
           src={project.image}
           alt={`Aperçu du projet ${project.title}`}
+          width={project.imageWidth}
+          height={project.imageHeight}
           className="project__image"
           loading="lazy"
           initial={{ opacity: 0, scale: 0.95 }}
@@ -150,7 +152,13 @@ export default function Project() {
                 className={`project__shot ${shot.portrait ? "portrait" : ""}`}
                 transition={{ delay: index * 0.1 }}
               >
-                <img src={shot.src} alt={shot.caption} loading="lazy" />
+                <img
+                  src={shot.src}
+                  alt={shot.caption}
+                  width={shot.width}
+                  height={shot.height}
+                  loading="lazy"
+                />
                 <p className="project__shot-caption">{shot.caption}</p>
               </FadeInWhenVisible>
             ))}
