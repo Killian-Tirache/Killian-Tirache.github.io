@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- PAGE_META_START -->
-    <title>Contact — Killian Tirache</title>
+    <title>Contact | Killian Tirache</title>
     <meta name="description" content="Une idée, un projet, une collaboration ? Écris-moi, je réponds à tous les messages." />
     <meta name="author" content="Killian Tirache" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffc24a" />
     <link rel="canonical" href="https://killian-tirache.github.io/contact/" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,7 +17,7 @@
     <meta property="og:site_name" content="Killian Tirache" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://killian-tirache.github.io/contact/" />
-    <meta property="og:title" content="Contact — Killian Tirache" />
+    <meta property="og:title" content="Contact | Killian Tirache" />
     <meta property="og:description" content="Une idée, un projet, une collaboration ? Écris-moi, je réponds à tous les messages." />
     <meta property="og:image" content="https://killian-tirache.github.io/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -26,13 +26,19 @@
     <meta property="og:image:alt" content="Contacter Killian Tirache" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact — Killian Tirache" />
+    <meta name="twitter:title" content="Contact | Killian Tirache" />
     <meta name="twitter:description" content="Une idée, un projet, une collaboration ? Écris-moi, je réponds à tous les messages." />
     <meta name="twitter:image" content="https://killian-tirache.github.io/og-image.png" />
     <meta name="twitter:image:alt" content="Contacter Killian Tirache" />
     <!-- PAGE_META_END -->
-    <script type="module" crossorigin src="/assets/index-vGbqCUpS.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CIVQT7Ee.css">
+    <script>
+      // Écran d'arrivée : une fois par visite, jamais pour qui préfère moins d'animations
+      try {
+        if (!sessionStorage.getItem('visite') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('en-chargement');
+      } catch { /* stockage refusé : on affiche directement le site */ }
+    </script>
+    <script type="module" crossorigin src="/assets/index-By0PG491.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B3w5qTws.css">
   </head>
   <body>
     <div id="root"></div>
