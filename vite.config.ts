@@ -3,6 +3,8 @@ import { defineConfig, type Plugin } from 'vite'
 import {
   NOT_FOUND_META,
   SITE_NAME,
+  PAGE_META,
+  REDIRECTED_PATHS,
   STATIC_PAGE_META,
   type PageMetaDefinition,
   toAbsoluteUrl,
@@ -33,7 +35,7 @@ function renderMeta(page: PageMetaDefinition) {
     <title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="author" content="${SITE_NAME}" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffc24a" />
 ${robots}${canonicalTag}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -106,6 +108,10 @@ function staticPages(): Plugin {
         } else {
           this.emitFile({ type: 'asset', fileName, source })
         }
+      }
+
+      for (const path of REDIRECTED_PATHS) {
+        this.emitFile({ type: 'asset', fileName: outputPath(path), source: renderPage(indexSource, PAGE_META.home) })
       }
 
       this.emitFile({

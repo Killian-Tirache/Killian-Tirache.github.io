@@ -1,13 +1,18 @@
 import "./Contact.css";
-import { motion } from "framer-motion";
 import { useState } from "react";
 import usePageMeta from "../../hooks/usePageMeta";
 import { PAGE_META } from "../../data/pageMeta";
+import { LINKEDIN, mondeDe } from "../../data/mondes";
+import usePalette from "../../hooks/usePalette";
+import Lien from "../../components/Lien";
+import PiedDePage from "../../components/PiedDePage";
 
 // L'adresse reste décodable côté client, mais n'apparaît pas en clair pour les
 // robots qui se contentent de chercher des emails dans le HTML et le JavaScript.
 const FORM_RECIPIENT = atob("a2lsbGlhbnRpcmFjaGUyQGdtYWlsLmNvbQ==");
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FORM_RECIPIENT}`;
+
+const CONTACT = mondeDe("contact");
 
 interface FormSubmitResponse {
   success?: boolean | "true" | "false";
@@ -15,6 +20,7 @@ interface FormSubmitResponse {
 
 export default function Contact() {
   usePageMeta(PAGE_META.contact);
+  usePalette(CONTACT);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -72,110 +78,51 @@ export default function Contact() {
   };
 
   return (
-    <main id="main-content" className="contact" tabIndex={-1}>
-      <section className="contact__intro">
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          Contact
-        </motion.h1>
+    <>
+      <main id="main-content" className="page contact" tabIndex={-1}>
+        <div className="texte">
+          <h1>Contact</h1>
+          <p className="chapeau">
+            Une idée, un projet, une collaboration ? N’hésite pas à m’envoyer un message, je te répondrai avec plaisir.
+          </p>
+          <p>
+            Tu peux aussi me trouver sur <Lien url={LINKEDIN}>LinkedIn</Lien>.
+          </p>
+        </div>
 
-        <motion.p
-          className="contact__subtitle"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          viewport={{ once: true }}
-        >
-          Une idée, un projet, une collaboration ? <br />
-          N’hésite pas à m’envoyer un message, je te répondrai avec plaisir.
-        </motion.p>
-      </section>
-
-      <motion.form
-        className="contact__form"
-        onSubmit={handleSubmit}
-        aria-busy={submitting}
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.15 }}
-        viewport={{ once: true }}
-      >
-        <input
-          className="form__honeypot"
-          name="_honey"
-          value={honeypot}
-          onChange={(event) => setHoneypot(event.target.value)}
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          hidden
-        />
-        <div className="form__row">
-          <label htmlFor="name">Nom</label>
+        <form className="verre" onSubmit={handleSubmit} aria-busy={submitting}>
           <input
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            placeholder="Ton nom"
-            required
-            autoComplete="name"
+            name="_honey"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            hidden
           />
-        </div>
-
-        <div className="form__row">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="Ton email"
-            required
-            autoComplete="email"
-          />
-        </div>
-
-        <div className="form__row">
-          <label htmlFor="message">Message</label>
-          <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            placeholder="Dis-moi tout !"
-            rows={6}
-            required
-          />
-        </div>
-
-        <div className="form__actions">
-          <motion.button
-            type="submit"
-            className="contact__button"
-            whileTap={{ scale: 0.98 }}
-            disabled={submitting}
-          >
+          <div>
+            <label htmlFor="name">Nom</label>
+            <input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Ton nom" required autoComplete="name" />
+          </div>
+          <div>
+            <label htmlFor="email">Email</label>
+            <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Ton email" required autoComplete="email" />
+          </div>
+          <div>
+            <label htmlFor="message">Message</label>
+            <textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Dis-moi tout !" rows={6} required />
+          </div>
+          <button type="submit" className="bouton" disabled={submitting}>
             {submitting ? "Envoi..." : "Envoyer"}
-          </motion.button>
-
+          </button>
           {status && (
-            <div
-              className={`form__status ${status.ok ? "ok" : "error"}`}
-              role={status.ok ? "status" : "alert"}
-              aria-live={status.ok ? "polite" : "assertive"}
-              aria-atomic="true"
-            >
+            <p className={`contact__etat ${status.ok ? "ok" : "erreur"}`} role={status.ok ? "status" : "alert"}>
               {status.msg}
-            </div>
+            </p>
           )}
-        </div>
-      </motion.form>
-    </main>
+        </form>
+      </main>
+      <PiedDePage />
+    </>
   );
 }

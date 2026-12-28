@@ -26,10 +26,6 @@ import fairlioMobAccueil from '../assets/projects/fairlio/mob-accueil.webp';
 import fairlioMobMois from '../assets/projects/fairlio/mob-mois.webp';
 import fairlioMobMembres from '../assets/projects/fairlio/mob-membres.webp';
 import fairlioMobSolde from '../assets/projects/fairlio/mob-solde.webp';
-import ticketingCover from '../assets/projects/ticketing/cover.png';
-import ticketingTickets from '../assets/projects/ticketing/tickets.png';
-import ticketingTicketDetail from '../assets/projects/ticketing/ticket-detail.png';
-import ticketingChat from '../assets/projects/ticketing/chat.png';
 
 export interface IProjectLink {
   label: string;
@@ -56,7 +52,6 @@ export interface IProject {
   /** Dimensions intrinsèques de l’image de couverture. */
   imageWidth: number;
   imageHeight: number;
-  category: string;
   description: string;
   technologies: string[];
   /** Informations complémentaires affichées sur les fiches détaillées. */
@@ -68,9 +63,10 @@ export interface IProject {
   highlights?: { title: string; text: string }[];
   gallery?: IProjectShot[];
   links?: IProjectLink[];
-  /** Précision affichée sous les liens (dépôt privé, accès sur demande…). */
+  /** Accès au code. */
   linksNote?: string;
-  featured?: boolean;
+  /** Précision affichée au-dessus des captures. */
+  galleryNote?: string;
 }
 
 export const projectsData: IProject[] = [
@@ -81,15 +77,14 @@ export const projectsData: IProject[] = [
     image: underTheDeepCover,
     imageWidth: 1600,
     imageHeight: 900,
-    category: 'jeu',
     year: 'Depuis mai 2026',
     role: 'Conception et développement complets (jeu, back-end, front-end, infra)',
-    status: 'En ligne sur under-the-deep.tech — en développement, testé par playtests',
+    status: 'En ligne sur under-the-deep.tech, en développement, testé par des joueurs',
     description:
-      "Under the Deep est un MMORPG idle en monde fantasy : on descend dans un gouffre de huit zones élémentaires, on récolte, on craft, on combat en temps réel et on progresse même hors ligne. Tout le jeu tourne dans le navigateur, sans installation.",
+      "Under the Deep est un MMORPG idle en monde fantasy : on descend dans un gouffre de huit zones élémentaires, on récolte, on fabrique, on combat en temps réel et on progresse même hors ligne. Tout le jeu tourne dans le navigateur, sans installation.",
     context: [
       "Le projet est parti d’une envie simple : retrouver la boucle des jeux idle que j’aime, mais avec un vrai monde partagé et une progression qui tient sur la durée. J’ai tout construit moi-même, du modèle de données au design de la page d’accueil.",
-      "L’intérêt technique est là : un serveur qui fait autorité sur toutes les actions, des timers persistés en base et restaurés après un redémarrage, et un WebSocket qui pousse l’état du combat aux joueurs d’un même groupe en temps réel.",
+      "L’intérêt technique est là : un serveur qui fait autorité sur toutes les actions, des minuteurs enregistrés en base et restaurés après un redémarrage, et un WebSocket qui pousse l’état du combat aux joueurs d’un même groupe en temps réel.",
     ],
     stats: [
       { value: '32', label: 'modules métier côté serveur' },
@@ -100,7 +95,7 @@ export const projectsData: IProject[] = [
     highlights: [
       {
         title: 'Un serveur qui fait autorité',
-        text: "Récolte, craft, combats de groupe : chaque action est validée et exécutée côté serveur. Les états et les timers sont persistés en PostgreSQL puis restaurés au redémarrage, pour qu’une coupure ne coûte jamais la progression d’un joueur.",
+        text: "Récolte, fabrication, combats de groupe : chaque action est validée et exécutée côté serveur. Les états et les minuteurs sont enregistrés dans PostgreSQL puis restaurés au redémarrage, pour qu’une coupure ne coûte jamais la progression d’un joueur.",
       },
       {
         title: 'Temps réel en WebSocket',
@@ -218,8 +213,7 @@ export const projectsData: IProject[] = [
       'GitHub Actions',
     ],
     links: [{ label: 'Voir le jeu', url: 'https://under-the-deep.tech', primary: true }],
-    linksNote: 'Dépôt privé le temps de l’alpha — je le présente volontiers sur demande.',
-    featured: true,
+    linksNote: 'Dépôt privé',
   },
   {
     id: 2,
@@ -228,7 +222,6 @@ export const projectsData: IProject[] = [
     image: fushiNoteCover,
     imageWidth: 1600,
     imageHeight: 900,
-    category: 'webapp',
     year: 'Depuis juillet 2026',
     role: 'Conception produit, développement full-stack et mise en production',
     status: 'En ligne sur fushinote.com',
@@ -330,25 +323,23 @@ export const projectsData: IProject[] = [
       'Caddy',
     ],
     links: [{ label: 'Voir le site', url: 'https://fushinote.com', primary: true }],
-    linksNote: 'Dépôt privé — je le présente volontiers sur demande.',
-    featured: true,
+    linksNote: 'Dépôt privé',
   },
   {
     id: 3,
-    title: 'fairlio',
+    title: 'Fairlio',
     tagline: 'Les finances partagées d’un foyer, sans dette entre personnes',
     image: fairlioCover,
     imageWidth: 1600,
     imageHeight: 900,
-    category: 'webapp',
     year: 'Depuis août 2026',
     role: 'Conception produit, développement full-stack et mise en production',
     status: 'En ligne sur fairlio.fr',
     description:
-      "fairlio répond à une seule question : combien chacun doit verser sur le compte commun ce mois-ci, et pourquoi ce montant-là. Le foyer y est traité comme une caisse à provisionner, jamais comme une dette entre deux personnes.",
+      "Fairlio répond à une seule question : combien chacun doit verser sur le compte commun ce mois-ci, et pourquoi ce montant-là. Le foyer y est traité comme une caisse à provisionner, jamais comme une dette entre deux personnes.",
     context: [
       "Les applications de partage de dépenses calculent après coup qui doit combien à qui. C’est pratique pour un week-end entre amis, inutile pour deux personnes qui tiennent une caisse commune et veulent surtout savoir quoi virer le 2 du mois.",
-      "fairlio inverse le calcul : on déclare les charges et les revenus, on choisit une Clé de répartition, et l’application en déduit le Requis de chacun, mois par mois. La somme des Requis d’un Mois égale exactement l’Assiette — personne ne doit rien à personne, la caisse est simplement couverte.",
+      "Fairlio inverse le calcul : on déclare les charges et les revenus, on choisit une Clé de répartition, et l’application en déduit le Requis de chacun, mois par mois. La somme des Requis d’un Mois égale exactement l’Assiette : personne ne doit rien à personne, la caisse est simplement couverte.",
     ],
     stats: [
       { value: '4', label: 'modes de répartition, et une Clé par dépense' },
@@ -363,7 +354,7 @@ export const projectsData: IProject[] = [
       },
       {
         title: 'L’étanchéité est posée dans la base',
-        text: "Les politiques Row Level Security de PostgreSQL décident qui voit quoi, Foyer par Foyer et rôle par rôle. Trois suites de tests dédiées — étanchéité, identité et porte d’entrée — vérifient qu’aucun chemin de l’application ne les contourne.",
+        text: "Les politiques Row Level Security de PostgreSQL décident qui voit quoi, Foyer par Foyer et rôle par rôle. Trois suites de tests dédiées (étanchéité, identité et porte d’entrée) vérifient qu’aucun chemin de l’application ne les contourne.",
       },
       {
         title: 'Les rôles et les départs sont prévus',
@@ -439,110 +430,7 @@ export const projectsData: IProject[] = [
       'Caddy',
     ],
     links: [{ label: 'Voir le site', url: 'https://fairlio.fr', primary: true }],
-    linksNote:
-      'Dépôt privé — les captures de l’application connectée utilisent des données fictives.',
-    featured: true,
+    linksNote: 'Dépôt privé',
+    galleryNote: 'Les captures de l’application connectée utilisent des données fictives.',
   },
-  {
-    id: 5,
-    title: 'Ticketing App',
-    tagline: 'Support multi-entreprises, du signalement à la résolution',
-    image: ticketingCover,
-    imageWidth: 1264,
-    imageHeight: 775,
-    category: 'saas',
-    year: 'Depuis janvier 2026',
-    role: 'Conception et développement full-stack, tests et déploiement',
-    status: 'En ligne — front-end sur Vercel, API sur Render',
-    description:
-      "Ticketing App centralise les demandes de support de plusieurs entreprises : création, recherche et suivi des tickets, assignation aux équipes, changement de statut et discussion en temps réel. Chaque rôle — administrateur, support ou utilisateur — voit les données et les actions qui lui sont destinées.",
-    context: [
-      "Le point de départ était de construire un outil de support qui reste simple pour l’utilisateur tout en gérant les contraintes d’une organisation réelle : plusieurs entreprises, des droits différents et un historique fiable des actions.",
-      "J’ai séparé l’interface React de l’API Express, puis fait appliquer les permissions côté serveur. Les tickets reçoivent une référence propre à leur entreprise et à leur année, le dashboard s’adapte au rôle connecté et Socket.IO relie chaque discussion à son ticket.",
-    ],
-    stats: [
-      { value: '3', label: 'rôles aux permissions distinctes' },
-      { value: '4 × 4', label: 'statuts et niveaux de priorité' },
-      { value: '143', label: 'fichiers source TypeScript' },
-      { value: '147', label: 'cas de test back-end' },
-    ],
-    highlights: [
-      {
-        title: 'Des droits calés sur l’organisation',
-        text: "L’administrateur pilote l’ensemble de la plateforme, le support intervient sur les entreprises qui lui sont rattachées et l’utilisateur ne voit que les tickets de ses entreprises. Les contrôles sont appliqués par l’API, pas seulement masqués dans l’interface.",
-      },
-      {
-        title: 'Un cycle de ticket lisible',
-        text: "Chaque demande reçoit une référence comme NOVA-0128-2026, unique par entreprise et par année. Recherche, filtres, tri, pagination, assignation, quatre priorités et quatre statuts donnent une vue exploitable même quand le volume augmente.",
-      },
-      {
-        title: 'La conversation au même endroit',
-        text: "Chaque ticket possède sa discussion Socket.IO. Les participants reçoivent les nouveaux messages en direct et les équipes support sont prévenues lorsqu’un ticket est créé, sans avoir à rafraîchir la page.",
-      },
-      {
-        title: 'Sécurité et traçabilité',
-        text: "Session JWT en cookie httpOnly, mots de passe hachés avec bcrypt, validation des entrées, limitation de débit et contrôle d’origine protègent l’API. Les créations, modifications, suppressions et connexions alimentent un journal d’audit réservé à l’administrateur.",
-      },
-    ],
-    gallery: [
-      {
-        src: ticketingTickets,
-        width: 1280,
-        height: 720,
-        caption: 'La liste des tickets : recherche, filtres, priorités, statuts et pagination dans une même vue.',
-      },
-      {
-        src: ticketingTicketDetail,
-        width: 1265,
-        height: 712,
-        caption: 'Le détail d’une demande : contexte, entreprise, assignation et état accessibles sans changer d’écran.',
-      },
-      {
-        src: ticketingChat,
-        width: 1265,
-        height: 712,
-        caption: 'La discussion liée au ticket, mise à jour en temps réel pour garder le diagnostic au bon endroit.',
-      },
-    ],
-    technologies: [
-      'TypeScript 5',
-      'React 19',
-      'Vite 7',
-      'React Router',
-      'Tailwind CSS 4',
-      'shadcn/ui',
-      'TanStack Table',
-      'Zustand',
-      'React Hook Form / Zod',
-      'Node.js 22',
-      'Express 5',
-      'Socket.IO',
-      'MongoDB / Mongoose',
-      'JWT / bcrypt',
-      'Jest / Supertest',
-      'Docker Compose',
-      'GitHub Actions',
-      'Vercel / Render',
-    ],
-    links: [
-      {
-        label: 'Voir l’application',
-        url: 'https://ticketing-app-pink.vercel.app/',
-        primary: true,
-      },
-      {
-        label: 'Voir le code',
-        url: 'https://github.com/Killian-Tirache/ticketing-app',
-      },
-    ],
-    linksNote: 'Application de démonstration — connexion requise. Les captures utilisent des données fictives.',
-    featured: true,
-  },
-];
-
-export const projectCategories = [
-  'tous',
-  'jeu',
-  'webapp',
-  'saas',
 ];

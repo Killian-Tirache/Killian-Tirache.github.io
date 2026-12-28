@@ -1,62 +1,120 @@
 import './Home.css';
-import helloAnimation from './../../assets/hello-animation.gif';
-import { Link } from 'react-router-dom';
-import Magnet from '../../components/MagnetButton/MagnetButton';
-import HomeCard from '../../components/HomeCard/HomeCard';
-import FadeInWhenVisible from '../../components/FadeinWhenVisible/FadeInWhenVisible';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import Lien from '../../components/Lien';
+import { LINKEDIN, MONDES, peindre } from '../../data/mondes';
+import { PAGE_META } from '../../data/pageMeta';
 import { projectsData } from '../../data/projects';
 import usePageMeta from '../../hooks/usePageMeta';
-import { PAGE_META } from '../../data/pageMeta';
+import type { Vol } from '../../scene/vol';
 
-export default function Home() {
-    usePageMeta(PAGE_META.home);
+const CARTELS = MONDES.slice(0, -1);
+const CONTACT = MONDES[MONDES.length - 1];
+/** Où en était le vol quand on a quitté l'accueil, pour y revenir avec le bouton Précédent. */
+let dernier: { avancement: number; actif: number } | null = null;
 
-    const projectListArray = projectsData.slice(0, 6);
+const couverture = (url?: string) => projectsData.find((p) => url === `/projects/${p.id}/`);
 
-    return (
-        <main id="main-content" tabIndex={-1}>
-            <section className="home">
-                <div className="home__text">
-                    <h1>Salut <img src={helloAnimation} alt="" /></h1>
-                    <p>Moi c'est <span>killian</span><br/>Je suis développeur web</p>
-                </div>
-                <HomeCard />
+export default function Home({ retour, surPret }: { retour: boolean; surPret: () => void }) {
+  usePageMeta(PAGE_META.home);
+  const { hash, key } = useLocation();
+  // D'où part le vol : là où on l'avait quitté, ou le monde demandé dans l'adresse
+  const [depart] = useState(() => {
+    const id = hash.slice(1) || 'accueil';
+    return retour && dernier ? { id, ...dernier } : { id, avancement: null, actif: Math.max(0, MONDES.findIndex((m) => m.id === id)) };
+  });
+  const hote = useRef<HTMLDivElement>(null);
+  const piste = useRef<HTMLDivElement>(null);
+  const vol = useRef<Vol | null>(null);
+  const [actif, setActif] = useState(depart.actif);
+  const actifRef = useRef(actif);
+  const [arrivee, setArrivee] = useState(false);
+  // Sans WebGL, les mêmes contenus se lisent dans une page simple
+  const [plat, setPlat] = useState(false);
+
+  useLayoutEffect(() => peindre(MONDES[depart.actif]), [depart]);
+
+  useEffect(() => {
+    const arret = new AbortController();
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    import('../../scene/vol')
+      .then(({ decoller }) => decoller(hote.current!, {
+        mondes: MONDES, piste: piste.current!, calme, signal: arret.signal,
+        surMonde: (i) => { actifRef.current = i; peindre(MONDES[i]); setActif(i); },
+        surArrivee: setArrivee,
+      }))
+      .then((v) => {
+        if (arret.signal.aborted) return v.arreter();
+        vol.current = v;
+        if (depart.avancement !== null) v.reprendre(depart.avancement);
+        else v.aller(depart.id, true);
+        hote.current?.classList.add('pret');
+        surPret();
+        document.documentElement.classList.add('en-vol'); // d'un monde à l'autre, les couleurs glissent
+      })
+      .catch((erreur) => {
+        if (arret.signal.aborted) return;
+        console.warn('Scène 3D indisponible, affichage simple.', erreur);
+        setPlat(true);
+        surPret();
+      });
+    return () => {
+      arret.abort();
+      document.documentElement.classList.remove('en-vol');
+      if (vol.current) dernier = { avancement: vol.current.avancement(), actif: actifRef.current };
+      vol.current?.arreter();
+      vol.current = null;
+    };
+  }, [depart, surPret]);
+
+  // Un clic dans un menu change l'ancre : la caméra vole jusqu'au monde demandé
+  useEffect(() => {
+    const id = hash.slice(1) || 'accueil';
+    if (plat) document.getElementById(`cartel-${id}`)?.scrollIntoView();
+    else vol.current?.aller(id);
+  }, [hash, key, plat]);
+
+  return (
+    <main id="main-content" className={plat ? 'accueil plat' : 'accueil'} tabIndex={-1}>
+      <div ref={hote} className="scene" aria-hidden="true" />
+      <div ref={piste} className="piste" />
+
+      <div className="cartels">
+        {CARTELS.map((m, i) => {
+          const projet = plat ? couverture(m.fiche?.url) : undefined;
+          return (
+            <section key={m.id} id={`cartel-${m.id}`} className={`cartel verre${i === actif ? ' actif' : ''}`}>
+              {i ? <h2>{m.nom}</h2> : <h1>Développeur web <span className="insecable">full-stack</span></h1>}
+              <p>
+                {m.texte}
+                {m.fiche && <> <Lien url={m.fiche.url} intitule={`${m.fiche.libelle} : ${m.nom}`}>{m.fiche.libelle}</Lien></>}
+              </p>
+              {m.lien && <Lien url={m.lien.url} className="bouton">{m.lien.libelle}</Lien>}
+              {projet && <img src={projet.image} alt={`Aperçu de ${projet.title}`} width={projet.imageWidth} height={projet.imageHeight} loading="lazy" />}
             </section>
-            <section className='home__projects'>
-                <h2>Projets</h2>
-                <p>Quelques projets que j'ai conçus et développés</p>
-                <div className="home__projects-list">
-                    {projectListArray.map((project, index) => (
-                        <FadeInWhenVisible
-                        key={project.id}
-                        transition={{ delay: index * 0.15, duration: 0.5 }}
-                        className='home__project_container'
-                        >
-                            <Link to={`/projects/${project.id}/`} className="home__project" style={{backgroundImage: `url(${project.image})`}}>
-                                <h3>{project.title}</h3>
-                            </Link>
-                        </FadeInWhenVisible>
-                    ))}
-                </div>
-                <div className='primary-button-container'>
-                    <Magnet>
-                        <Link to="/projects/" className='primary-button'>Voir tous les projets</Link>
-                    </Magnet>
-                </div>
-            </section>
-            <section className='home__about'>
-                <h2>À propos</h2>
-                <p>
-                    Je suis un <span>développeur web passionné</span> par la création de sites web.<br/>
-                    J'ai commencé à apprendre le <span>développement web il y a 2 ans</span> et depuis je n'ai jamais cessé d'apprendre.<br/>
-                    J'ai une <span>bonne connaissance des technologies web</span> telles que HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, etc...
-                </p>
-                <div className='primary-button-container'>
-                    <Magnet>
-                        <Link to="/about/" className='primary-button'>En savoir plus sur moi</Link>
-                    </Magnet>
-                </div>
-            </section>
-        </main>
-    )
+          );
+        })}
+      </div>
+
+      <section id={`cartel-${CONTACT.id}`} className={`arrivee${arrivee ? ' actif' : ''}`}>
+        <div className="verre">
+          <h2>Je cherche une alternance à Bordeaux.</h2>
+          <p>Développement full-stack, disponible immédiatement. Une semaine à l’école, deux semaines en entreprise.</p>
+          <p className="actions">
+            <Lien url={LINKEDIN} className="bouton">Voir mon LinkedIn</Lien>
+            <Lien url="/contact/">Écrire un message</Lien>
+          </p>
+        </div>
+      </section>
+
+      {!plat && (
+        <nav className="reperes verre" aria-label="Étapes du parcours">
+          <span className={`reperes__curseur ${actif % 2 ? 'impair' : 'pair'}`} style={{ translate: `0 ${actif * 100}%` }} aria-hidden="true" />
+          {MONDES.map((m, i) => (
+            <Lien key={m.id} url={i ? `/#${m.id}` : '/'} className={i === actif ? 'ici' : undefined}>{m.nom}</Lien>
+          ))}
+        </nav>
+      )}
+    </main>
+  );
 }

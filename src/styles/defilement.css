@@ -1,0 +1,26 @@
+/* Barre de défilement : une pastille sur le ciel de la page, qui change de couleur avec elle */
+@property --barre-haut { syntax: '<color>'; inherits: true; initial-value: #ffd84a; }
+@property --barre-bas { syntax: '<color>'; inherits: true; initial-value: #ff7d2e; }
+@property --barre-encre { syntax: '<color>'; inherits: true; initial-value: #1c1206; }
+html {
+  --barre-haut: var(--haut); --barre-bas: var(--bas); --barre-encre: var(--encre);
+  overflow-y: scroll; transition: --barre-haut .7s, --barre-bas .7s, --barre-encre .7s;
+}
+html.en-chargement { --barre-haut: var(--arrivee); --barre-bas: var(--arrivee); --barre-encre: transparent; }
+/* Écrans tactiles : on garde la barre discrète du système */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 16px; height: 16px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  /* Chrome lit le style de la barre de la page sur body quand il en a un, sinon sur html */
+  html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: linear-gradient(var(--barre-haut), var(--barre-bas)); }
+  ::-webkit-scrollbar-thumb {
+    min-height: 72px; border: 4px solid transparent; border-radius: 999px; background-clip: padding-box;
+    background-color: color-mix(in srgb, var(--barre-encre) 62%, transparent);
+    box-shadow: inset 1px 1px 0 rgb(255 255 255 / .35);
+  }
+  ::-webkit-scrollbar-thumb:hover { border-width: 3px; background-color: color-mix(in srgb, var(--barre-encre) 82%, transparent); }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--barre-encre); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--barre-encre) var(--barre-bas); }
+}

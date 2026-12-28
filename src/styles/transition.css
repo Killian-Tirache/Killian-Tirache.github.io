@@ -1,0 +1,22 @@
+/* Changement de page (voir hooks/useVue.ts). La nouvelle page s'ouvre dans une bulle depuis le lien
+   cliqué pendant que l'ancienne avance vers nous, comme dans le vol. Au retour, la bulle se referme. */
+::view-transition { pointer-events: none; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  mix-blend-mode: normal; transform-origin: var(--bulle-x) var(--bulle-y);
+  animation: .85s cubic-bezier(.62, 0, .16, 1) both;
+}
+::view-transition-old(root) { animation-name: page-s-approche; }
+::view-transition-new(root) { animation-name: bulle-s-ouvre; }
+.retour::view-transition-old(root) { z-index: 1; animation-name: bulle-se-ferme; }
+.retour::view-transition-new(root) { animation-name: page-recule; }
+@keyframes page-s-approche { to { transform: scale(1.18); } }
+@keyframes page-recule { from { transform: scale(1.18); } }
+@keyframes bulle-s-ouvre {
+  from { clip-path: circle(0 at var(--bulle-x) var(--bulle-y)); transform: scale(1.1); }
+  to { clip-path: circle(var(--bulle-r) at var(--bulle-x) var(--bulle-y)); }
+}
+@keyframes bulle-se-ferme {
+  from { clip-path: circle(var(--bulle-r) at var(--bulle-x) var(--bulle-y)); }
+  to { clip-path: circle(0 at var(--bulle-x) var(--bulle-y)); transform: scale(1.1); }
+}

@@ -1,0 +1,19 @@
+.chargement { --r: 0px; position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; overflow: clip; }
+.chargement.ouvert { pointer-events: none; }
+.chargement > * { grid-area: 1 / 1; }
+/* Le fond est percé d'un trou rond : dans la bulle, on voit déjà le ciel du site */
+.chargement__fond {
+  width: 100%; height: 100%; background: var(--arrivee);
+  -webkit-mask: radial-gradient(circle at center, transparent var(--r), #000 calc(var(--r) + 1px)); mask: radial-gradient(circle at center, transparent var(--r), #000 calc(var(--r) + 1px));
+}
+.chargement__bulle {
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2); flex: none; border-radius: 50%; transition: opacity .35s;
+  background: radial-gradient(circle at 32% 24%, rgb(255 255 255 / .55), transparent 34%);
+  box-shadow: inset 2px 3px 5px rgb(255 255 255 / .6), inset -10px -16px 34px color-mix(in srgb, var(--ombre) 38%, transparent);
+}
+.chargement__nombre {
+  color: var(--encre); font-size: clamp(44px, 11vmin, 104px); line-height: 1; font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums;
+  transition: opacity .25s, transform .5s cubic-bezier(.5, 0, .9, .5);
+}
+.chargement.ouvert .chargement__bulle { opacity: 0; }
+.chargement.ouvert .chargement__nombre { opacity: 0; transform: scale(1.7); }

@@ -1,8 +1,13 @@
-import "./About.css";
-import { motion } from "framer-motion";
-import workspaceImage from "./../../assets/home-image.webp";
-import usePageMeta from "../../hooks/usePageMeta";
-import { PAGE_META } from "../../data/pageMeta";
+import './About.css';
+import workspaceImage from '../../assets/home-image.webp';
+import PiedDePage from '../../components/PiedDePage';
+import { mondeDe } from '../../data/mondes';
+import { PAGE_META } from '../../data/pageMeta';
+import useApparition from '../../hooks/useApparition';
+import usePageMeta from '../../hooks/usePageMeta';
+import usePalette from '../../hooks/usePalette';
+
+const MONDE = mondeDe('competences');
 
 const skillGroups = [
   {
@@ -37,7 +42,7 @@ const skillGroups = [
   },
   {
     title: "Données",
-    summary: "Modéliser d’abord, migrer proprement ensuite — une donnée absente reste absente, jamais inventée.",
+    summary: "Modéliser d’abord, migrer proprement ensuite. Une donnée absente reste absente, jamais inventée.",
     skills: [
       "PostgreSQL",
       "Drizzle ORM",
@@ -77,97 +82,55 @@ const skillGroups = [
 
 export default function About() {
   usePageMeta(PAGE_META.about);
+  usePalette(MONDE);
+  useApparition();
 
   return (
-    <main id="main-content" className="about" tabIndex={-1}>
-      <section className="about__intro">
-        <motion.div
-          className="about__text"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h1>À propos de moi</h1>
-          <p>
-            Je m'appelle <span>Killian</span>, je suis{" "}
-            <span>développeur web full-stack</span> passionné par la création
-            d’expériences interactives, esthétiques et fluides.
-          </p>
-          <p>
-            J’aime concevoir des interfaces modernes où le design et la
-            performance se rencontrent pour créer une véritable immersion.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="about__image"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <div className="image-glow">
-            <img src={workspaceImage} alt="Carnet noir fermé par un élastique violet, posé devant un clavier et un écran flous" />
+    <>
+      <main id="main-content" className="page" tabIndex={-1}>
+        <header className="apropos__tete">
+          <div className="texte">
+            <h1>À propos</h1>
+            <p className="chapeau">
+              Je m’appelle Killian, je suis développeur web full-stack passionné par la création d’expériences interactives, esthétiques et fluides.
+            </p>
+            <p>
+              J’aime concevoir des interfaces modernes où le design et la performance se rencontrent pour créer une véritable immersion.
+            </p>
           </div>
-        </motion.div>
-      </section>
+          <img src={workspaceImage} alt="Carnet noir fermé par un élastique violet, posé devant un clavier et un écran flous" width={1024} height={1024} />
+        </header>
 
-      <section className="about__skills">
-        <h2>Compétences</h2>
-        <p className="skills__intro">
-          Je travaille surtout en <span>TypeScript de bout en bout</span> : le même
-          langage du navigateur à la base de données, sur des projets que je conçois,
-          développe et déploie moi-même.
-        </p>
+        <section className="apropos__competences">
+          <h2>Compétences</h2>
+          <p>
+            Je travaille surtout en TypeScript de bout en bout : le même langage du navigateur à la base de données, sur des projets que je conçois, développe et déploie moi-même.
+          </p>
+          <div className="apropos__groupes">
+            {skillGroups.map((groupe) => (
+              <article key={groupe.title} className="verre monte">
+                <h3>{groupe.title}</h3>
+                <p>{groupe.summary}</p>
+                <ul className="pastilles">
+                  {groupe.skills.map((s) => <li key={s}>{s}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
 
-        <div className="skills__grid">
-          {skillGroups.map((group, groupIndex) => (
-            <motion.article
-              key={group.title}
-              className="skill__group"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: groupIndex * 0.08 }}
-              viewport={{ once: true, margin: "-80px" }}
-            >
-              <h3>{group.title}</h3>
-              <p className="skill__group-summary">{group.summary}</p>
-              <ul className="skill__list">
-                {group.skills.map((skill, skillIndex) => (
-                  <motion.li
-                    key={skill}
-                    className="skill__item"
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, delay: skillIndex * 0.04 }}
-                    viewport={{ once: true }}
-                  >
-                    {skill}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.article>
-          ))}
-        </div>
-      </section>
-
-      <section className="about__values">
-        <h2>Ma philosophie</h2>
-        <p>
-          Un projet ne compte vraiment que le jour où quelqu’un peut l’ouvrir.
-          C’est pour ça que je vais jusqu’au bout : le modèle de données, l’API,
-          l’interface, le serveur et le nom de domaine. <span>Finir et mettre en
-          ligne</span> fait partie du travail, pas de la suite.
-        </p>
-        <p>
-          Le reste tient dans une règle que j’applique partout :{" "}
-          <span>ne jamais inventer</span>. Une donnée absente s’affiche comme
-          absente, une estimation se déclare estimée, une erreur se dit en
-          français. Le soin que je mets dans le visuel et l’animation vient{" "}
-          <span>après cette honnêteté-là</span>, jamais à sa place.
-        </p>
-      </section>
-    </main>
+        <section className="texte">
+          <h2>Ma philosophie</h2>
+          <p className="chapeau">Un projet ne compte vraiment que le jour où quelqu’un peut l’ouvrir.</p>
+          <p>
+            C’est pour ça que je vais jusqu’au bout : le modèle de données, l’API, l’interface, le serveur et le nom de domaine. Finir et mettre en ligne fait partie du travail, pas de la suite.
+          </p>
+          <p>
+            Le reste tient dans une règle que j’applique partout : ne jamais inventer. Une donnée absente s’affiche comme absente, une estimation se déclare estimée, une erreur se dit en français. Le soin que je mets dans le visuel et l’animation vient après cette honnêteté-là, jamais à sa place.
+          </p>
+        </section>
+      </main>
+      <PiedDePage />
+    </>
   );
 }
