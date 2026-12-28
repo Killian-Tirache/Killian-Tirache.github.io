@@ -3,12 +3,16 @@
 .contact h1 { font-size: clamp(50px, 8vw, 136px); }
 .contact form { display: grid; gap: 20px; }
 .contact label { display: block; margin-bottom: 8px; font-weight: 700; }
-.contact input:not([hidden]), .contact textarea { display: block; width: 100%; padding: 13px 18px; border: 1.5px solid color-mix(in srgb, var(--encre) 55%, transparent); border-radius: 18px; background: rgb(255 255 255 / .86); }
+.contact input:not([hidden]), .contact textarea { display: block; width: 100%; padding: 13px 18px; border: 1.5px solid color-mix(in srgb, var(--encre) 55%, transparent); border-radius: 18px; background: rgb(255 255 255 / .86); outline: 3px solid transparent; outline-offset: 1px; transition: border-color .25s, background-color .25s, outline-color .25s; }
+.contact input:hover, .contact textarea:hover { border-color: var(--encre); background: #fff; }
+.contact input:focus, .contact textarea:focus { border-color: var(--encre); background: #fff; outline-color: var(--encre); }
 .contact textarea { min-height: 150px; resize: vertical; }
 .contact ::placeholder { color: #6a5637; opacity: 1; }
 .contact .bouton { justify-self: start; min-height: 54px; padding: 0 30px; }
 .contact .bouton:disabled { opacity: .65; cursor: progress; }
 .contact__etat { padding: 13px 18px; border-radius: 18px; background: #fff; font-weight: 650; }
+@media (prefers-reduced-motion: no-preference) { .contact__etat { animation: etat-arrive .45s cubic-bezier(.2, .8, .2, 1); } }
+@keyframes etat-arrive { from { opacity: 0; transform: translateY(12px); } }
 .contact__etat.erreur { color: #a3122a; }
 .contact__etat.ok { color: #0a5a34; }
 @media (max-width: 800px) { .contact { grid-template-columns: minmax(0, 1fr); } }

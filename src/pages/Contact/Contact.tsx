@@ -14,8 +14,30 @@ const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FORM_RECIPIENT}`;
 
 const CONTACT = mondeDe("contact");
 
+const OBJET = "Nouveau message depuis le portfolio";
+/** FormSubmit répond d'habitude en moins d'une seconde, mais il lui arrive de ne jamais répondre. */
+const PATIENCE = 8000;
+const ESSAIS = 2;
+
 interface FormSubmitResponse {
   success?: boolean | "true" | "false";
+}
+
+async function envoyer(champs: Record<string, string>) {
+  const arret = new AbortController();
+  const minuteur = setTimeout(() => arret.abort(), PATIENCE);
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(champs),
+      signal: arret.signal,
+    });
+    const result = await response.json() as FormSubmitResponse | null;
+    return response.ok && result?.success !== false && result?.success !== "false";
+  } finally {
+    clearTimeout(minuteur);
+  }
 }
 
 export default function Contact() {
@@ -28,7 +50,8 @@ export default function Contact() {
     message: "",
   });
 
-  const [submitting, setSubmitting] = useState(false);
+  /** Numéro de l'essai en cours, 0 quand rien ne part. */
+  const [essai, setEssai] = useState(0);
   const [status, setStatus] = useState<null | { ok: boolean; msg: string }>(null);
   const [honeypot, setHoneypot] = useState("");
 
@@ -38,44 +61,26 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
     setStatus(null);
+    const champs = { ...formData, _subject: OBJET, _template: "table", _honey: honeypot, _url: window.location.href };
 
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          ...formData,
-          _subject: "Nouveau message depuis le portfolio",
-          _template: "table",
-          _honey: honeypot,
-          _url: window.location.href,
-        }),
-      });
+    let ok = false;
+    for (let n = 1; n <= ESSAIS && !ok; n++) {
+      setEssai(n);
+      ok = await envoyer(champs).catch(() => false);
+    }
 
-      const result = await response.json().catch(() => null) as FormSubmitResponse | null;
-      const serviceRejected = result?.success === false || result?.success === "false";
-
-      if (!response.ok || serviceRejected) {
-        throw new Error("FormSubmit a refusé le message");
-      }
-
-      setStatus({ ok: true, msg: "Ton message a bien été envoyé. Merci !" });
+    setEssai(0);
+    if (ok) {
+      setStatus({ ok, msg: "Ton message a bien été envoyé. Merci !" });
       setFormData({ name: "", email: "", message: "" });
       setHoneypot("");
-    } catch {
-      setStatus({
-        ok: false,
-        msg: "Le message n'a pas pu être envoyé. Réessaie dans quelques instants.",
-      });
-    } finally {
-      setSubmitting(false);
+    } else {
+      setStatus({ ok, msg: "Le service d’envoi ne marche pas pour le moment. Ton message n’est pas perdu :" });
     }
   };
+
+  const parMail = `mailto:${FORM_RECIPIENT}?subject=${encodeURIComponent(OBJET)}&body=${encodeURIComponent(`${formData.message}\n\n${formData.name}`)}`;
 
   return (
     <>
@@ -90,7 +95,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <form className="verre" onSubmit={handleSubmit} aria-busy={submitting}>
+        <form className="verre" onSubmit={handleSubmit} aria-busy={essai > 0}>
           <input
             name="_honey"
             value={honeypot}
@@ -112,12 +117,13 @@ export default function Contact() {
             <label htmlFor="message">Message</label>
             <textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Dis-moi tout !" rows={6} required />
           </div>
-          <button type="submit" className="bouton" disabled={submitting}>
-            {submitting ? "Envoi..." : "Envoyer"}
+          <button type="submit" className="bouton" disabled={essai > 0}>
+            {essai === 0 ? "Envoyer" : essai === 1 ? "Envoi..." : "Nouvel essai..."}
           </button>
           {status && (
             <p className={`contact__etat ${status.ok ? "ok" : "erreur"}`} role={status.ok ? "status" : "alert"}>
               {status.msg}
+              {!status.ok && <> <a href={parMail}>envoie-le depuis ta boîte mail</a>, il y est déjà recopié.</>}
             </p>
           )}
         </form>
