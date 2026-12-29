@@ -5,7 +5,6 @@ import Entete from './components/Entete';
 import ScrollToTop from './components/ScrollToTop';
 import useVue from './hooks/useVue';
 import About from './pages/About/About';
-import Contact from './pages/Contact/Contact';
 import Home from './pages/Home/Home';
 import NotFound from './pages/NotFound/NotFound';
 import Project from './pages/Project/Project';
@@ -24,11 +23,11 @@ export default function App() {
       <ScrollToTop pathname={location.pathname} />
       <Routes location={location}>
         <Route path="/" element={<Home retour={retour} surPret={surPret} />} />
-        {/* La liste des projets est désormais l'accueil : l'ancienne adresse y mène */}
+        {/* Les projets et le contact sont désormais sur l'accueil : les anciennes adresses y mènent */}
+        <Route path="/contact" element={<Navigate to="/#contact" replace />} />
         <Route path="/projects" element={<Navigate to="/#under-the-deep" replace />} />
         <Route path="/projects/:id" element={<Project />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

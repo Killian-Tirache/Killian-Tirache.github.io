@@ -11,7 +11,7 @@ import { CAPITALE, POLICES, charger, estPortrait, texturerMot } from './textures
 export interface Vol {
   /** Va jusqu'à un monde ; sans animation si `direct`. */
   aller(id: string, direct?: boolean): void;
-  /** Avancement dans le vol, de 0 à 1. */
+  /** Avancement dans le vol : 0 au départ, un peu plus de 1 tout en bas de la page. */
   avancement(): number;
   reprendre(avancement: number): void;
   arreter(): void;
@@ -20,10 +20,11 @@ interface Options {
   mondes: Monde[];
   /** Bloc vide qui donne sa hauteur à la page. */
   piste: HTMLElement;
+  /** Bloc de contact, à la suite de la piste : il monte par-dessus la fin du vol. */
+  arrivee: HTMLElement;
   calme: boolean;
   signal: AbortSignal;
   surMonde(index: number): void;
-  surArrivee(arrivee: boolean): void;
 }
 interface Etape { m: Monde; z0: number; longueur: number; titre: string[]; images: string[] }
 interface Cadre { groupe: THREE.Group; premier: boolean; portrait: boolean; cote: number; x: number; y: number; ry: number; rz: number }
@@ -32,7 +33,7 @@ interface Bulle { maille: THREE.Mesh; x: number; y: number; phase: number }
 const FIN = 10; // la caméra s'arrête un peu avant le bout du dernier monde
 
 /** Installe la scène dans `hote` et relie le défilement de la page au vol de la caméra. */
-export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal, surMonde, surArrivee }: Options): Promise<Vol> {
+export async function decoller(hote: HTMLElement, { mondes, piste, arrivee, calme, signal, surMonde }: Options): Promise<Vol> {
   await Promise.all(POLICES.map((p) => document.fonts.load(p, 'KTéà')));
   signal.throwIfAborted();
 
@@ -45,7 +46,7 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
     z += etape.longueur;
     return etape;
   });
-  const total = z;
+  const total = z, dernier = etapes[etapes.length - 1];
 
   const canvas = document.createElement('canvas');
   const rendu = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -142,7 +143,7 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
   const ciel = pleinEcran(CIEL), copie = pleinEcran(COPIE);
 
   /* ---------- Mise en page ---------- */
-  let ratio = Math.min(devicePixelRatio, 1.5), w = 1, h = 1, course = 1;
+  let ratio = Math.min(devicePixelRatio, 1.5), w = 1, h = 1, course = 1, entree = 1;
   function placer() {
     // Le canvas mesure 100lvh : la barre d'adresse des téléphones peut aller et venir sans rien redimensionner
     w = canvas.clientWidth || innerWidth;
@@ -157,9 +158,9 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
     passe.setSize(uRes.value.x, uRes.value.y);
     const t = Math.tan((cam.fov * Math.PI) / 360), vue = 2 * t * 13 * ar;
     uProj.value.set(0.5 / (t * ar), 0.5 / t);
-    const hauteur = total * Math.max(18, h * 0.032) + h * 0.5;
-    piste.style.height = `${hauteur}px`;
-    course = hauteur - h;
+    course = total * Math.max(18, h * 0.032) - h * 0.5;
+    entree = ((dernier.z0 + 3) / (total - FIN)) * course; // défilement où le bloc de contact entre en bas de l'écran
+    piste.style.height = `${entree + h}px`;
 
     for (const titre of titres) {
       const r = titre.L / titre.H;
@@ -200,7 +201,7 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
   const souris = { x: 0, y: 0, cx: 0, cy: 0 };
   if (!calme) addEventListener('pointermove', (e) => { souris.cx = e.clientX / w - 0.5; souris.cy = e.clientY / h - 0.5; }, { passive: true, signal });
   const k1 = new THREE.Color(), k2 = new THREE.Color();
-  let actif = -1, arrivee = false, v = 0, avant = 0, lent = 0, y0 = -1;
+  let actif = -1, v = 0, avant = 0, lent = 0, y0 = -1;
 
   function dessiner(ms: number) {
     lenis?.raf(ms);
@@ -216,7 +217,9 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
     lent = dt > 24 && dt < 90 ? lent + 1 : Math.max(0, lent - 2);
     if (!calme && lent > 50 && ratio > plancher) { ratio = Math.max(plancher, ratio * 0.8); lent = 0; placer(); }
 
-    const p = borne(y / course) * (total - FIN), etroit = borne(cam.aspect / 1.5, 0.34, 1);
+    // La caméra finit sa course pendant que le bloc de contact monte
+    const p = y < entree ? Math.max(0, y / course) * (total - FIN) : lerp(dernier.z0 + 3, total - FIN, borne((y - entree) / hauteurArrivee));
+    const etroit = borne(cam.aspect / 1.5, 0.34, 1);
     v = lerp(v, borne((lenis?.velocity ?? 0) / 60, -1.4, 1.4), 0.09);
     uVit.value = v;
     uT.value = calme ? 0 : ms / 1000;
@@ -228,8 +231,6 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
 
     const n = Math.max(0, etapes.findLastIndex((e) => p >= e.z0 - 4.5));
     if (n !== actif) surMonde((actif = n));
-    const fin = p > etapes[etapes.length - 1].z0 + 3;
-    if (fin !== arrivee) surArrivee((arrivee = fin));
 
     // Le ciel glisse vers les couleurs du monde suivant avant d'y entrer
     const i = Math.max(0, etapes.findLastIndex((e) => p >= e.z0 - 14));
@@ -257,8 +258,13 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
   }
 
   placer();
-  const taille = new ResizeObserver(() => { if (canvas.clientWidth !== w || canvas.clientHeight !== h) placer(); });
+  let hauteurArrivee = arrivee.offsetHeight;
+  const taille = new ResizeObserver(() => {
+    hauteurArrivee = arrivee.offsetHeight;
+    if (canvas.clientWidth !== w || canvas.clientHeight !== h) placer();
+  });
   taille.observe(canvas);
+  taille.observe(arrivee);
   rendu.setAnimationLoop(dessiner);
 
   const defiler = (y: number, direct: boolean) => {
@@ -268,9 +274,9 @@ export async function decoller(hote: HTMLElement, { mondes, piste, calme, signal
   return {
     aller(id, direct = false) {
       const e = etapes.find((x) => x.m.id === id);
-      if (e) defiler(e === etapes[etapes.length - 1] ? document.documentElement.scrollHeight : (e.z0 / (total - FIN)) * course, direct);
+      if (e) defiler(e === dernier ? entree + h : (e.z0 / (total - FIN)) * course, direct);
     },
-    avancement: () => borne(defilement() / course),
+    avancement: () => defilement() / course,
     reprendre: (a) => defiler(a * course, true),
     arreter() {
       rendu.setAnimationLoop(null);

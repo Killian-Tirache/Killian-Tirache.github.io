@@ -36,8 +36,8 @@ export interface Monde extends Palette {
   texte?: string;
   /** Bouton principal du cartel. */
   lien?: { url: string; libelle: string };
-  /** Page interne qui en dit plus. */
-  fiche?: { url: string; libelle: string };
+  /** Lien discret, à la suite du texte. */
+  second?: { url: string; libelle: string };
 }
 
 const JAUNE: Palette = {
@@ -61,8 +61,8 @@ export const MONDES: Monde[] = [
     images: ['utd-1', 'utd-2', 'utd-3', 'utd-4', 'utd-5', 'utd-6'],
     imagesDebout: ['utd-m1', 'utd-m2', 'utd-4', 'utd-m3', 'utd-3', 'utd-m4'],
     texte: 'MMORPG idle jouable dans le navigateur : huit zones, des combats de groupe en temps réel et un serveur qui valide chaque action.',
-    lien: { url: 'https://under-the-deep.tech', libelle: 'Voir le jeu' },
-    fiche: { url: '/projects/1/', libelle: 'Lire la fiche' },
+    lien: { url: '/projects/1/', libelle: 'Lire la fiche' },
+    second: { url: 'https://under-the-deep.tech', libelle: 'Voir le jeu' },
   },
   {
     haut: '#120d0b', bas: '#6e240d', bulles: ['#e0263a', '#ffc247', '#fff0dc', '#f4643c'],
@@ -71,8 +71,8 @@ export const MONDES: Monde[] = [
     images: ['fushi-1', 'fushi-2', 'fushi-3', 'fushi-4', 'fushi-5'],
     imagesDebout: ['fushi-m1', 'fushi-1', 'fushi-m2', 'fushi-m3', 'fushi-m4'],
     texte: 'Suivi d’animés et de mangas, installable comme une application. Une affiche par œuvre, tout le reste rangé dessous.',
-    lien: { url: 'https://fushinote.com', libelle: 'Voir le site' },
-    fiche: { url: '/projects/2/', libelle: 'Lire la fiche' },
+    lien: { url: '/projects/2/', libelle: 'Lire la fiche' },
+    second: { url: 'https://fushinote.com', libelle: 'Voir le site' },
   },
   {
     haut: '#cdf5d8', bas: '#58c79b', bulles: ['#fff4a8', '#7db8ff', '#3fae88'],
@@ -81,8 +81,8 @@ export const MONDES: Monde[] = [
     images: ['fairlio-0', 'fairlio-1', 'fairlio-2', 'fairlio-3', 'fairlio-4', 'fairlio-5'],
     imagesDebout: ['fairlio-1', 'fairlio-2', 'fairlio-3', 'fairlio-4', 'fairlio-5'],
     texte: 'Les finances partagées d’un foyer : combien chacun verse ce mois-ci, et pourquoi ce montant.',
-    lien: { url: 'https://fairlio.fr', libelle: 'Voir le site' },
-    fiche: { url: '/projects/3/', libelle: 'Lire la fiche' },
+    lien: { url: '/projects/3/', libelle: 'Lire la fiche' },
+    second: { url: 'https://fairlio.fr', libelle: 'Voir le site' },
   },
   {
     haut: '#1d0c86', bas: '#5a37f2', bulles: ['#0a0540', '#7a3cf0', '#2f6cf0'],
@@ -90,7 +90,7 @@ export const MONDES: Monde[] = [
     id: 'competences', nom: 'Compétences', titre: ['DE BOUT', 'EN BOUT'], longueur: 100,
     mots: ['TypeScript', 'React 19', 'Next.js', 'Node.js', 'Fastify', 'PostgreSQL', 'Drizzle', 'WebSocket', 'Docker', 'Caddy', 'Zod', 'Vitest', 'GitHub Actions', 'MongoDB'],
     texte: 'TypeScript d’un bout à l’autre : l’interface, l’API, la base de données et la mise en production.',
-    fiche: { url: '/about/', libelle: 'Voir le détail' },
+    second: { url: '/about/', libelle: 'Voir le détail' },
   },
   { ...JAUNE, id: 'contact', nom: 'Contact', titre: [], longueur: 30 },
 ];

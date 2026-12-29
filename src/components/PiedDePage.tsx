@@ -7,7 +7,7 @@ export default function PiedDePage() {
       <p>Killian Tirache, développeur web full-stack à Bordeaux</p>
       <p>
         <Lien url={LINKEDIN}>LinkedIn</Lien>
-        <Lien url="/contact/">Écrire un message</Lien>
+        <Lien url="/#contact">Écrire un message</Lien>
       </p>
     </footer>
   );

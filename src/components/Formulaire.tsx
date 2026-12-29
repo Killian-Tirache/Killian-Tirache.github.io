@@ -1,18 +1,10 @@
-import "./Contact.css";
+import "./Formulaire.css";
 import { useState } from "react";
-import usePageMeta from "../../hooks/usePageMeta";
-import { PAGE_META } from "../../data/pageMeta";
-import { LINKEDIN, mondeDe } from "../../data/mondes";
-import usePalette from "../../hooks/usePalette";
-import Lien from "../../components/Lien";
-import PiedDePage from "../../components/PiedDePage";
 
 // L'adresse reste décodable côté client, mais n'apparaît pas en clair pour les
 // robots qui se contentent de chercher des emails dans le HTML et le JavaScript.
 const FORM_RECIPIENT = atob("a2lsbGlhbnRpcmFjaGUyQGdtYWlsLmNvbQ==");
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FORM_RECIPIENT}`;
-
-const CONTACT = mondeDe("contact");
 
 const OBJET = "Nouveau message depuis le portfolio";
 /** FormSubmit répond d'habitude en moins d'une seconde, mais il lui arrive de ne jamais répondre. */
@@ -40,10 +32,8 @@ async function envoyer(champs: Record<string, string>) {
   }
 }
 
-export default function Contact() {
-  usePageMeta(PAGE_META.contact);
-  usePalette(CONTACT);
-
+/** Formulaire de contact, à la fin de l'accueil. */
+export default function Formulaire() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -83,52 +73,37 @@ export default function Contact() {
   const parMail = `mailto:${FORM_RECIPIENT}?subject=${encodeURIComponent(OBJET)}&body=${encodeURIComponent(`${formData.message}\n\n${formData.name}`)}`;
 
   return (
-    <>
-      <main id="main-content" className="page contact" tabIndex={-1}>
-        <div className="texte">
-          <h1>Contact</h1>
-          <p className="chapeau">
-            Une idée, un projet, une collaboration ? N’hésite pas à m’envoyer un message, je te répondrai avec plaisir.
-          </p>
-          <p>
-            Tu peux aussi me trouver sur <Lien url={LINKEDIN}>LinkedIn</Lien>.
-          </p>
-        </div>
-
-        <form className="verre" onSubmit={handleSubmit} aria-busy={essai > 0}>
-          <input
-            name="_honey"
-            value={honeypot}
-            onChange={(event) => setHoneypot(event.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            hidden
-          />
-          <div>
-            <label htmlFor="name">Nom</label>
-            <input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Ton nom" required autoComplete="name" />
-          </div>
-          <div>
-            <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Ton email" required autoComplete="email" />
-          </div>
-          <div>
-            <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Dis-moi tout !" rows={6} required />
-          </div>
-          <button type="submit" className="bouton" disabled={essai > 0}>
-            {essai === 0 ? "Envoyer" : essai === 1 ? "Envoi..." : "Nouvel essai..."}
-          </button>
-          {status && (
-            <p className={`contact__etat ${status.ok ? "ok" : "erreur"}`} role={status.ok ? "status" : "alert"}>
-              {status.msg}
-              {!status.ok && <> <a href={parMail}>envoie-le depuis ta boîte mail</a>, il y est déjà recopié.</>}
-            </p>
-          )}
-        </form>
-      </main>
-      <PiedDePage />
-    </>
+    <form className="formulaire" onSubmit={handleSubmit} aria-busy={essai > 0}>
+      <input
+        name="_honey"
+        value={honeypot}
+        onChange={(event) => setHoneypot(event.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        hidden
+      />
+      <div>
+        <label htmlFor="name">Nom</label>
+        <input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Ton nom" required autoComplete="name" />
+      </div>
+      <div>
+        <label htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Ton email" required autoComplete="email" />
+      </div>
+      <div>
+        <label htmlFor="message">Message</label>
+        <textarea data-lenis-prevent id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Dis-moi tout !" rows={4} required />
+      </div>
+      <button type="submit" className="bouton" disabled={essai > 0}>
+        {essai === 0 ? "Envoyer" : essai === 1 ? "Envoi..." : "Nouvel essai..."}
+      </button>
+      {status && (
+        <p className={`formulaire__etat ${status.ok ? "ok" : "erreur"}`} role={status.ok ? "status" : "alert"}>
+          {status.msg}
+          {!status.ok && <> <a href={parMail}>envoie-le depuis ta boîte mail</a>, il y est déjà recopié.</>}
+        </p>
+      )}
+    </form>
   );
 }

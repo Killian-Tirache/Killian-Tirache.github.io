@@ -73,24 +73,12 @@ export const PAGE_META = {
     imageType: 'image/png',
     priority: 0.7,
   },
-  contact: {
-    path: '/contact/',
-    title: 'Contact | Killian Tirache',
-    description:
-      "Une idée, un projet, une collaboration ? Écris-moi, je réponds à tous les messages.",
-    image: '/og-image.png',
-    imageAlt: 'Contacter Killian Tirache',
-    imageWidth: 1200,
-    imageHeight: 630,
-    imageType: 'image/png',
-    priority: 0.6,
-  },
 } as const satisfies Record<string, PageMetaDefinition>;
 
 export const STATIC_PAGE_META: PageMetaDefinition[] = Object.values(PAGE_META);
 
 /** Anciennes adresses : la page répond encore, l'application redirige vers l'accueil. */
-export const REDIRECTED_PATHS = ['/projects/'];
+export const REDIRECTED_PATHS = ['/projects/', '/contact/'];
 
 export const NOT_FOUND_META: PageMetaDefinition = {
   path: '',

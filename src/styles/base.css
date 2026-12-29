@@ -6,7 +6,7 @@
   --marge: clamp(16px, 3vw, 48px);
   /* Arrondis : pastille pour ce qui se clique, 28px pour les panneaux, 18px pour les images et les champs */
   --panneau: 28px; --image: 18px;
-  /* Plans : scène 0, cartels 5, repères 6, arrivée 7, en-tête 10, lien d'évitement 20, chargement 30 */
+  /* Plans : scène 0, cartels 5, repères 6, contact 7, en-tête 10, lien d'évitement 20, chargement 30 */
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }

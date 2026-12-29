@@ -1,5 +1,5 @@
 import './About.css';
-import workspaceImage from '../../assets/home-image.webp';
+import Initiales from '../../components/Initiales';
 import PiedDePage from '../../components/PiedDePage';
 import { mondeDe } from '../../data/mondes';
 import { PAGE_META } from '../../data/pageMeta';
@@ -92,13 +92,13 @@ export default function About() {
           <div className="texte">
             <h1>À propos</h1>
             <p className="chapeau">
-              Je m’appelle Killian, je suis développeur web full-stack passionné par la création d’expériences interactives, esthétiques et fluides.
+              Je m’appelle Killian, je suis développeur web <span className="insecable">full-stack</span> passionné par la création d’expériences interactives, esthétiques et fluides.
             </p>
             <p>
               J’aime concevoir des interfaces modernes où le design et la performance se rencontrent pour créer une véritable immersion.
             </p>
           </div>
-          <img src={workspaceImage} alt="Carnet noir fermé par un élastique violet, posé devant un clavier et un écran flous" width={1024} height={1024} />
+          <Initiales monde={MONDE} />
         </header>
 
         <section className="apropos__competences">

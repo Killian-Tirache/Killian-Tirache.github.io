@@ -2,6 +2,7 @@ import './Home.css';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lien from '../../components/Lien';
+import Formulaire from '../../components/Formulaire';
 import { LINKEDIN, MONDES, peindre } from '../../data/mondes';
 import { PAGE_META } from '../../data/pageMeta';
 import { projectsData } from '../../data/projects';
@@ -25,10 +26,10 @@ export default function Home({ retour, surPret }: { retour: boolean; surPret: ()
   });
   const hote = useRef<HTMLDivElement>(null);
   const piste = useRef<HTMLDivElement>(null);
+  const arrivee = useRef<HTMLElement>(null);
   const vol = useRef<Vol | null>(null);
   const [actif, setActif] = useState(depart.actif);
   const actifRef = useRef(actif);
-  const [arrivee, setArrivee] = useState(false);
   // Sans WebGL, les mêmes contenus se lisent dans une page simple
   const [plat, setPlat] = useState(false);
 
@@ -39,9 +40,8 @@ export default function Home({ retour, surPret }: { retour: boolean; surPret: ()
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
     import('../../scene/vol')
       .then(({ decoller }) => decoller(hote.current!, {
-        mondes: MONDES, piste: piste.current!, calme, signal: arret.signal,
+        mondes: MONDES, piste: piste.current!, arrivee: arrivee.current!, calme, signal: arret.signal,
         surMonde: (i) => { actifRef.current = i; peindre(MONDES[i]); setActif(i); },
-        surArrivee: setArrivee,
       }))
       .then((v) => {
         if (arret.signal.aborted) return v.arreter();
@@ -81,29 +81,29 @@ export default function Home({ retour, surPret }: { retour: boolean; surPret: ()
 
       <div className="cartels">
         {CARTELS.map((m, i) => {
-          const projet = plat ? couverture(m.fiche?.url) : undefined;
+          const projet = plat ? couverture(m.lien?.url) : undefined;
           return (
             <section key={m.id} id={`cartel-${m.id}`} className={`cartel verre${i === actif ? ' actif' : ''}`}>
               {i ? <h2>{m.nom}</h2> : <h1>Développeur web <span className="insecable">full-stack</span></h1>}
               <p>
                 {m.texte}
-                {m.fiche && <> <Lien url={m.fiche.url} intitule={`${m.fiche.libelle} : ${m.nom}`}>{m.fiche.libelle}</Lien></>}
+                {m.second && <> <Lien url={m.second.url} intitule={`${m.second.libelle} : ${m.nom}`}>{m.second.libelle}</Lien></>}
               </p>
-              {m.lien && <Lien url={m.lien.url} className="bouton">{m.lien.libelle}</Lien>}
+              {m.lien && <Lien url={m.lien.url} className="bouton" intitule={i ? `${m.lien.libelle} : ${m.nom}` : undefined}>{m.lien.libelle}</Lien>}
               {projet && <img src={projet.image} alt={`Aperçu de ${projet.title}`} width={projet.imageWidth} height={projet.imageHeight} loading="lazy" />}
             </section>
           );
         })}
       </div>
 
-      <section id={`cartel-${CONTACT.id}`} className={`arrivee${arrivee ? ' actif' : ''}`}>
+      <section ref={arrivee} id={`cartel-${CONTACT.id}`} className="arrivee">
         <div className="verre">
-          <h2>Je cherche une alternance à Bordeaux.</h2>
-          <p>Développement full-stack, disponible immédiatement. Une semaine à l’école, deux semaines en entreprise.</p>
-          <p className="actions">
-            <Lien url={LINKEDIN} className="bouton">Voir mon LinkedIn</Lien>
-            <Lien url="/contact/">Écrire un message</Lien>
-          </p>
+          <div>
+            <h2>Je cherche une alternance à Bordeaux.</h2>
+            <p>Développement full-stack, disponible immédiatement. Une semaine à l’école, deux semaines en entreprise.</p>
+            <p><Lien url={LINKEDIN}>Voir mon LinkedIn</Lien></p>
+          </div>
+          <Formulaire />
         </div>
       </section>
 

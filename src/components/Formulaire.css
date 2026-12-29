@@ -1,0 +1,14 @@
+.formulaire { display: grid; gap: 14px; }
+.formulaire label { display: block; margin-bottom: 6px; font-weight: 700; }
+.formulaire input:not([hidden]), .formulaire textarea { display: block; width: 100%; padding: 11px 18px; border: 1.5px solid color-mix(in srgb, var(--encre) 55%, transparent); border-radius: 18px; background: rgb(255 255 255 / .86); outline: 3px solid transparent; outline-offset: 1px; transition: border-color .25s, background-color .25s, outline-color .25s; }
+.formulaire input:hover, .formulaire textarea:hover { border-color: var(--encre); background: #fff; }
+.formulaire input:focus, .formulaire textarea:focus { border-color: var(--encre); background: #fff; outline-color: var(--encre); }
+.formulaire textarea { min-height: 112px; resize: vertical; }
+.formulaire ::placeholder { color: #6a5637; opacity: 1; }
+.formulaire .bouton { justify-self: start; margin-top: 4px; }
+.formulaire .bouton:disabled { opacity: .65; cursor: progress; }
+.formulaire__etat { padding: 13px 18px; border-radius: 18px; background: #fff; font-weight: 650; }
+@media (prefers-reduced-motion: no-preference) { .formulaire__etat { animation: etat-arrive .45s cubic-bezier(.2, .8, .2, 1); } }
+@keyframes etat-arrive { from { opacity: 0; transform: translateY(12px); } }
+.formulaire__etat.erreur { color: #a3122a; }
+.formulaire__etat.ok { color: #0a5a34; }

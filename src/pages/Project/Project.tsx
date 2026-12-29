@@ -10,7 +10,7 @@ import usePageMeta from '../../hooks/usePageMeta';
 import usePalette from '../../hooks/usePalette';
 import NotFound from '../NotFound/NotFound';
 
-const mondeDuProjet = (id: number) => MONDES.find((m) => m.fiche?.url === `/projects/${id}/`);
+const mondeDuProjet = (id: number) => MONDES.find((m) => m.lien?.url === `/projects/${id}/`);
 
 export default function Project() {
   const { id } = useParams<{ id: string }>();
